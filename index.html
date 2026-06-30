@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منام | Manam Spa · منتجع نسائي فاخر بالخبر</title>
+<meta name="description" content="منام، منتجع سبا نسائي فاخر في كورنيش الخبر. مساج استرخائي وعلاجي، حمام مغربي، عناية بالبشرة، باديكير ومانيكير، وباكجات عناية. خصوصية تامة وأجواء هادئة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#F4F0E9;
+  --cream-deep:#ECE5D9;
+  --ink:#2B2620;
+  --ink-soft:#5A5247;
+  --sage:#7C8A6E;
+  --sage-deep:#67745A;
+  --gold:#B89B63;
+  --gold-soft:#C8B488;
+  --line:#DED5C6;
+  --white:#FBF9F4;
+  --shadow:0 20px 60px -28px rgba(43,38,32,.32);
+  --shadow-soft:0 12px 40px -22px rgba(43,38,32,.22);
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Tajawal',sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.85;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+.en{font-family:'Cormorant Garamond',serif}
+h1,h2,h3{line-height:1.34;font-weight:500}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{width:min(1200px,90vw);margin-inline:auto}
+.serif{font-family:'Cormorant Garamond',serif;font-weight:500}
+
+/* Preloader */
+#pre{position:fixed;inset:0;background:var(--cream);z-index:9999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:18px;transition:opacity .6s var(--ease)}
+#pre .mark{font-family:'Cormorant Garamond',serif;font-size:42px;letter-spacing:6px;color:var(--ink)}
+#pre .ring{width:34px;height:34px;border:2px solid var(--line);border-top-color:var(--sage);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Scroll progress */
+#prog{position:fixed;top:0;inset-inline:0;height:3px;background:linear-gradient(90deg,var(--sage),var(--gold));transform:scaleX(0);transform-origin:right;z-index:1200}
+
+/* Header */
+header{position:fixed;top:0;inset-inline:0;z-index:1000;transition:all .4s var(--ease);padding:22px 0}
+header.solid{background:rgba(244,240,233,.82);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:14px 0}
+.nav{display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:baseline;gap:10px}
+.logo .ar{font-family:'Cormorant Garamond',serif;font-size:30px;letter-spacing:1px;color:var(--ink)}
+.logo .la{font-family:'Cormorant Garamond',serif;font-size:13px;letter-spacing:4px;color:var(--sage);text-transform:uppercase}
+.links{display:flex;align-items:center;gap:34px}
+.links a{font-size:15px;color:var(--ink-soft);position:relative;transition:color .3s}
+.links a::after{content:"";position:absolute;inset-inline-start:0;bottom:-6px;width:0;height:1.5px;background:var(--sage);transition:width .3s var(--ease)}
+.links a:hover{color:var(--ink)}.links a:hover::after{width:100%}
+.btn{font-family:'Tajawal';font-weight:500;font-size:15px;padding:12px 26px;border-radius:40px;border:1px solid var(--sage);background:var(--sage);color:var(--white);cursor:pointer;transition:all .35s var(--ease);display:inline-flex;align-items:center;gap:8px}
+.btn:hover{background:var(--sage-deep);transform:translateY(-2px);box-shadow:0 12px 26px -12px rgba(124,138,110,.6)}
+.btn-ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn-ghost:hover{background:var(--ink);color:var(--white);border-color:var(--ink)}
+.burger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;padding:6px}
+.burger span{width:26px;height:2px;background:var(--ink);transition:.3s}
+
+/* Mobile menu */
+.menu{position:fixed;top:0;bottom:0;right:0;left:auto;width:74%;max-width:320px;background:var(--white);z-index:1100;transform:translateX(106%);transition:transform .45s var(--ease);padding:90px 32px 32px;display:flex;flex-direction:column;gap:8px;box-shadow:-20px 0 60px -30px rgba(0,0,0,.4)}
+.menu.open{transform:translateX(0)}
+.menu a{font-size:19px;padding:14px 0;border-bottom:1px solid var(--line);color:var(--ink)}
+.menu .btn{margin-top:18px;justify-content:center}
+.menu-close{position:absolute;top:24px;inset-inline-start:28px;background:none;border:none;font-size:30px;color:var(--ink);cursor:pointer;line-height:1}
+.scrim{position:fixed;inset:0;background:rgba(43,38,32,.4);z-index:1090;opacity:0;visibility:hidden;transition:.4s}
+.scrim.show{opacity:1;visibility:visible}
+
+/* Hero */
+.hero{padding:160px 0 90px;position:relative}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:60px;align-items:center}
+.hero .eyebrow{font-family:'Cormorant Garamond',serif;letter-spacing:5px;text-transform:uppercase;color:var(--sage);font-size:14px;margin-bottom:22px;display:flex;align-items:center;gap:14px}
+.hero .eyebrow::before{content:"";width:42px;height:1px;background:var(--gold)}
+.hero h1{font-family:'Cormorant Garamond',serif;font-size:clamp(48px,6vw,82px);line-height:1.06;font-weight:500;color:var(--ink);margin-bottom:8px}
+.hero h1 .ar2{display:block;font-family:'Tajawal';font-weight:300;font-size:clamp(26px,3.2vw,40px);line-height:1.4;color:var(--ink-soft);margin-top:14px}
+.hero p{font-size:18px;color:var(--ink-soft);max-width:46ch;margin:26px 0 34px}
+.hero-cta{display:flex;gap:16px;flex-wrap:wrap}
+.hero-media{position:relative;border-radius:14px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}
+.hero-media img{width:100%;height:100%;object-fit:cover;animation:kb 26s ease-in-out infinite alternate}
+@keyframes kb{from{transform:scale(1.06)}to{transform:scale(1.18) translate(2%,-1.4%)}}
+.hero-media::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,transparent 55%,rgba(43,38,32,.18))}
+.hero-badge{position:absolute;inset-inline-start:-26px;bottom:34px;background:var(--white);padding:18px 26px;border-radius:12px;box-shadow:var(--shadow-soft);display:flex;align-items:center;gap:14px;z-index:3}
+.hero-badge .star{color:var(--gold);font-size:20px}
+.hero-badge b{font-family:'Cormorant Garamond',serif;font-size:26px;display:block;line-height:1}
+.hero-badge small{color:var(--ink-soft);font-size:13px}
+
+/* Trust strip */
+.trust{border-block:1px solid var(--line);background:var(--cream-deep)}
+.trust .wrap{display:flex;justify-content:space-around;flex-wrap:wrap;gap:20px;padding:26px 0}
+.trust-item{display:flex;align-items:center;gap:12px;font-size:16px;color:var(--ink-soft)}
+.trust-item b{font-family:'Cormorant Garamond',serif;color:var(--ink);font-size:22px}
+.trust-item .ic{color:var(--sage);font-size:20px}
+
+/* Sections */
+section{padding:100px 0}
+.shead{text-align:center;max-width:64ch;margin:0 auto 60px}
+.shead .eyebrow{font-family:'Cormorant Garamond',serif;letter-spacing:5px;text-transform:uppercase;color:var(--sage);font-size:13px;margin-bottom:16px}
+.shead h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.4vw,52px);color:var(--ink);font-weight:500;line-height:1.2}
+.shead p{color:var(--ink-soft);margin-top:18px;font-size:17px}
+
+/* About */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about-media{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.about-media img{border-radius:12px;width:100%;height:100%;object-fit:cover;box-shadow:var(--shadow-soft)}
+.about-media img:first-child{aspect-ratio:3/4;margin-top:30px}
+.about-media img:last-child{aspect-ratio:3/4}
+.about-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,46px);color:var(--ink);margin-bottom:22px;line-height:1.18}
+.about-text p{color:var(--ink-soft);font-size:17px;margin-bottom:18px}
+.about-text .eyebrow{font-family:'Cormorant Garamond',serif;letter-spacing:5px;text-transform:uppercase;color:var(--sage);font-size:13px;margin-bottom:16px}
+
+/* Services */
+.services{background:var(--white)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.svc{background:var(--cream);border:1px solid var(--line);border-radius:14px;padding:38px 30px;position:relative;overflow:hidden;transition:transform .4s var(--ease),box-shadow .4s var(--ease)}
+.svc::before{content:"";position:absolute;top:0;inset-inline-end:0;width:100%;height:3px;background:linear-gradient(90deg,var(--sage),var(--gold));transform:scaleX(0);transform-origin:inline-end;transition:transform .5s var(--ease)}
+.svc:hover{transform:translateY(-8px);box-shadow:var(--shadow)}
+.svc:hover::before{transform:scaleX(1)}
+.svc .num{font-family:'Cormorant Garamond',serif;font-size:15px;color:var(--gold);letter-spacing:2px;margin-bottom:18px}
+.svc .ic{width:54px;height:54px;border-radius:50%;background:var(--cream-deep);display:flex;align-items:center;justify-content:center;margin-bottom:20px}
+.svc .ic svg{width:28px;height:28px;stroke:var(--sage-deep)}
+.svc h3{font-family:'Cormorant Garamond',serif;font-size:27px;color:var(--ink);margin-bottom:12px;font-weight:500}
+.svc p{color:var(--ink-soft);font-size:15.5px;line-height:1.8}
+
+/* Gallery */
+.gal-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:200px;gap:14px}
+.gal-grid figure{border-radius:12px;overflow:hidden;cursor:pointer;position:relative;margin:0}
+.gal-grid img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.gal-grid figure:hover img{transform:scale(1.08)}
+.gal-grid figure::after{content:"";position:absolute;inset:0;background:rgba(43,38,32,0);transition:.4s}
+.gal-grid figure:hover::after{background:rgba(43,38,32,.12)}
+.gal-grid .big{grid-column:span 2;grid-row:span 2}
+.gal-grid .tall{grid-row:span 2}
+
+/* Lightbox */
+.lb{position:fixed;inset:0;background:rgba(28,25,20,.92);z-index:2000;display:none;align-items:center;justify-content:center;padding:40px}
+.lb.show{display:flex}
+.lb img{max-width:90vw;max-height:86vh;border-radius:8px;box-shadow:0 30px 80px -20px rgba(0,0,0,.7)}
+.lb-close{position:absolute;top:26px;inset-inline-start:32px;color:#fff;font-size:38px;cursor:pointer;background:none;border:none;line-height:1}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.12);border:none;color:#fff;width:54px;height:54px;border-radius:50%;font-size:24px;cursor:pointer;transition:.3s}
+.lb-nav:hover{background:rgba(255,255,255,.25)}
+.lb-prev{inset-inline-end:30px}.lb-next{inset-inline-start:30px}
+
+/* Why */
+.why{background:var(--cream-deep)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.why-card{text-align:center;padding:20px}
+.why-card .ic{width:74px;height:74px;border-radius:50%;border:1px solid var(--sage);display:flex;align-items:center;justify-content:center;margin:0 auto 24px;background:var(--white)}
+.why-card .ic svg{width:34px;height:34px;stroke:var(--sage-deep)}
+.why-card h3{font-family:'Cormorant Garamond',serif;font-size:26px;color:var(--ink);margin-bottom:12px;font-weight:500}
+.why-card p{color:var(--ink-soft);font-size:16px}
+
+/* Testimonials */
+.test-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.test{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:34px 30px}
+.test .stars{color:var(--gold);font-size:17px;letter-spacing:2px;margin-bottom:16px}
+.test p{color:var(--ink);font-size:16.5px;line-height:1.85;margin-bottom:18px;font-style:italic}
+.test .by{color:var(--sage-deep);font-size:14px;font-weight:500}
+
+/* Location */
+.loc{background:var(--white)}
+.loc-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.loc-info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(30px,4vw,44px);color:var(--ink);margin-bottom:24px}
+.loc-row{display:flex;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.loc-row .ic{color:var(--sage);flex-shrink:0;margin-top:4px}
+.loc-row .ic svg{width:24px;height:24px;stroke:var(--sage-deep)}
+.loc-row b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.loc-row span{color:var(--ink-soft);font-size:15.5px}
+.loc-map{border-radius:14px;overflow:hidden;box-shadow:var(--shadow-soft);height:100%;min-height:380px}
+.loc-map iframe{width:100%;height:100%;border:0;filter:grayscale(.2) sepia(.08)}
+
+/* Booking */
+.book{background:linear-gradient(160deg,var(--sage) 0%,var(--sage-deep) 100%);color:var(--white);position:relative;overflow:hidden}
+.book::before{content:"";position:absolute;top:-80px;inset-inline-start:-80px;width:340px;height:340px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.14),transparent 70%)}
+.book-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;align-items:center;position:relative;z-index:2}
+.book-info .eyebrow{font-family:'Cormorant Garamond',serif;letter-spacing:5px;text-transform:uppercase;font-size:13px;color:var(--gold-soft);margin-bottom:16px}
+.book-info h2{font-family:'Cormorant Garamond',serif;font-size:clamp(34px,4.5vw,52px);color:var(--white);margin-bottom:20px;line-height:1.16}
+.book-info p{color:rgba(251,249,244,.85);font-size:17px;margin-bottom:28px}
+.book-info .wa{display:inline-flex;align-items:center;gap:10px;color:var(--white);font-size:18px;font-weight:500}
+.book-info .wa svg{width:24px;height:24px;fill:var(--white)}
+.form{background:var(--white);border-radius:18px;padding:38px;box-shadow:var(--shadow)}
+.form label{display:block;color:var(--ink-soft);font-size:14px;margin-bottom:8px;font-weight:500}
+.field{margin-bottom:20px}
+.form input,.form select,.form textarea{width:100%;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:var(--cream);font-family:'Tajawal';font-size:15px;color:var(--ink);transition:border-color .3s}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--sage)}
+.form textarea{resize:vertical;min-height:80px}
+.form .btn{width:100%;justify-content:center;font-size:17px;padding:16px;background:var(--sage);border-color:var(--sage)}
+.form .btn:hover{background:var(--sage-deep)}
+
+/* Footer */
+footer{background:var(--ink);color:var(--cream);padding:70px 0 34px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:50px;margin-bottom:50px}
+.foot-brand .ar{font-family:'Cormorant Garamond',serif;font-size:34px;letter-spacing:1px}
+.foot-brand .la{font-family:'Cormorant Garamond',serif;letter-spacing:4px;color:var(--gold-soft);text-transform:uppercase;font-size:13px;display:block;margin-top:4px}
+.foot-brand p{color:rgba(244,240,233,.6);font-size:15px;margin-top:18px;max-width:36ch}
+.foot-col h4{font-family:'Cormorant Garamond',serif;font-size:19px;margin-bottom:18px;color:var(--gold-soft)}
+.foot-col a,.foot-col p{display:block;color:rgba(244,240,233,.65);font-size:15px;margin-bottom:12px;transition:color .3s}
+.foot-col a:hover{color:var(--cream)}
+.foot-bottom{border-top:1px solid rgba(244,240,233,.14);padding-top:26px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;color:rgba(244,240,233,.55);font-size:14px}
+.foot-bottom a{color:var(--gold-soft)}
+
+/* Floating WhatsApp */
+.fab{position:fixed;inset-inline-start:24px;bottom:24px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 12px 30px -8px rgba(37,211,102,.6);z-index:900;transition:transform .3s;animation:pulse 2.6s ease-in-out infinite}
+.fab:hover{transform:scale(1.1)}
+.fab svg{width:30px;height:30px;fill:#fff}
+@keyframes pulse{0%,100%{box-shadow:0 12px 30px -8px rgba(37,211,102,.6)}50%{box-shadow:0 12px 40px -4px rgba(37,211,102,.85)}}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(40px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}.d4{transition-delay:.4s}.d5{transition-delay:.5s}
+
+@media(max-width:920px){
+  .hero-grid,.about-grid,.loc-grid,.book-grid{grid-template-columns:1fr;gap:40px}
+  .svc-grid,.why-grid,.test-grid{grid-template-columns:1fr}
+  .gal-grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:160px}
+  .gal-grid .big{grid-column:span 2;grid-row:span 1}
+  .links,.nav>.btn{display:none}
+  .burger{display:flex}
+  .hero{padding:130px 0 60px}
+  .hero-badge{inset-inline-start:auto;inset-inline-end:18px;bottom:18px}
+  .about-media img:first-child{margin-top:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1!important;transform:none!important}
+  .hero-media img{transform:none!important}
+  #prog{display:none}
+}
+</style>
+</head>
+<body>
+
+<div id="pre"><div class="mark">منام</div><div class="ring"></div></div>
+<div id="prog"></div>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#home" class="logo"><span class="ar">منام</span><span class="la">Manam Spa</span></a>
+    <nav class="links">
+      <a href="#about">عن المنتجع</a>
+      <a href="#services">الخدمات</a>
+      <a href="#gallery">المعرض</a>
+      <a href="#why">لماذا نحن</a>
+      <a href="#location">الموقع</a>
+    </nav>
+    <a href="#book" class="btn">احجز موعدك</a>
+    <button class="burger" id="burger" aria-label="القائمة"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<div class="scrim" id="scrim"></div>
+<nav class="menu" id="menu">
+  <button class="menu-close" id="menuClose" aria-label="إغلاق">&times;</button>
+  <a href="#about">عن المنتجع</a>
+  <a href="#services">الخدمات</a>
+  <a href="#gallery">المعرض</a>
+  <a href="#why">لماذا نحن</a>
+  <a href="#location">الموقع والدوام</a>
+  <a href="#book" class="btn">احجز موعدك</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow rv">A Sanctuary for Her</div>
+      <h1 class="rv d1">لحظة سكون<span class="ar2">في قلب كورنيش الخبر</span></h1>
+      <p class="rv d2">منام منتجع نسائي يمنحكِ مساحة خاصة للراحة والتجدد. أجواء دافئة، عناية صادقة، وأيادٍ مدرّبة تعتني بكِ من أول خطوة.</p>
+      <div class="hero-cta rv d3">
+        <a href="#book" class="btn">احجز عبر واتساب</a>
+        <a href="#services" class="btn btn-ghost">تصفّح الخدمات</a>
+      </div>
+    </div>
+    <div class="hero-media rv d2">
+      <img src="assets/img/manam_08.jpg" alt="استقبال منام سبا بأجواء ترافرتين فاخرة">
+      <div class="hero-badge">
+        <span class="star">★</span>
+        <div><b class="en">4.6</b><small>319 تقييم على خرائط جوجل</small></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST -->
+<div class="trust">
+  <div class="wrap">
+    <div class="trust-item rv"><span class="ic">★</span><div><b class="en">4.6</b> تقييم العميلات</div></div>
+    <div class="trust-item rv d1"><span class="ic">⌖</span><div>كورنيش <b>الخبر</b></div></div>
+    <div class="trust-item rv d2"><span class="ic">❀</span><div>منتجع <b>نسائي</b> بالكامل</div></div>
+    <div class="trust-item rv d3"><span class="ic">✶</span><div>خصوصية <b>تامة</b></div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div class="about-media rv">
+      <img src="assets/img/manam_05.jpg" alt="ركن استقبال منام بشعار المنتجع">
+      <img src="assets/img/manam_02.jpg" alt="غرفة علاج هادئة في منام">
+    </div>
+    <div class="about-text rv d1">
+      <div class="eyebrow">عن المنتجع</div>
+      <h2>مساحة صُمّمت لتشعري فيها بنفسكِ</h2>
+      <p>في منام، نؤمن أن العناية تبدأ من الإحساس بالأمان. لذلك هيّأنا كل ركن ليكون هادئاً ودافئاً، بعيداً عن الضجيج، بأجواء ترافرتين كريمية تبعث على الطمأنينة.</p>
+      <p>فريقنا النسائي يعتني بكل تفصيلة، من لحظة الاستقبال حتى نهاية الجلسة، ليكون وقتكِ معنا راحة حقيقية لا مجرد موعد. اختاري ما يناسبكِ، ودعي الباقي علينا.</p>
+      <a href="#book" class="btn" style="margin-top:14px">احجز جلستكِ الأولى</a>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="eyebrow">خدماتنا</div>
+      <h2>عناية متكاملة بلمسة فاخرة</h2>
+      <p>باقة من الجلسات المصمّمة لراحة الجسد والبشرة، تقدّمها أيادٍ مدرّبة في أجواء خاصة.</p>
+    </div>
+    <div class="svc-grid">
+      <div class="svc rv">
+        <div class="num en">01</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3c-3 4-6 6-6 10a6 6 0 0012 0c0-4-3-6-6-10z"/></svg></div>
+        <h3>مساج استرخائي وعلاجي</h3>
+        <p>جلسات مساج تهدّئ التوتر وتعيد التوازن للجسم، من الاسترخائي الناعم إلى العلاجي العميق حسب احتياجكِ.</p>
+      </div>
+      <div class="svc rv d1">
+        <div class="num en">02</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M4 14c2-1 4-1 8 0s6 1 8 0M6 18c2-.8 4-.8 6 0s4 .8 6 0M12 3v6"/></svg></div>
+        <h3>حمام مغربي</h3>
+        <p>طقس تنظيف عميق بالبخار والصابون البلدي والتقشير، يترك البشرة نقية ونضرة بإحساس متجدد.</p>
+      </div>
+      <div class="svc rv d2">
+        <div class="num en">03</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="8"/><path d="M12 8v8M8 12h8"/></svg></div>
+        <h3>عناية بالبشرة</h3>
+        <p>تنظيف وترطيب وتغذية للبشرة بمستحضرات منتقاة، لإطلالة صحية ومشرقة تدوم.</p>
+      </div>
+      <div class="svc rv d3">
+        <div class="num en">04</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M8 21l8-8M14 7l3-3 3 3-3 3M5 14a3 3 0 014 4"/></svg></div>
+        <h3>باديكير ومانيكير</h3>
+        <p>عناية كاملة باليدين والقدمين، تنظيف وتنعيم وتلميع في جلسة مريحة وأنيقة.</p>
+      </div>
+      <div class="svc rv d4">
+        <div class="num en">05</div>
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 3l2.5 5.5L20 9l-4 4 1 6-5-3-5 3 1-6-4-4 5.5-.5z"/></svg></div>
+        <h3>باكجات العناية</h3>
+        <p>باقات مدروسة تجمع أكثر من خدمة في تجربة واحدة متكاملة، لتعتني بنفسكِ من الرأس حتى أطراف الأصابع.</p>
+      </div>
+      <div class="svc rv d5" style="display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:var(--sage);color:var(--white);border-color:var(--sage)">
+        <h3 style="color:var(--white)">مو متأكدة من الأنسب لكِ؟</h3>
+        <p style="color:rgba(251,249,244,.88)">راسلينا وبنساعدكِ نختار الجلسة أو الباكج المناسب لكِ.</p>
+        <a href="#book" class="btn btn-ghost" style="margin-top:16px;color:#fff;border-color:rgba(255,255,255,.5)">استشيرينا</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="eyebrow">معرض الأجواء</div>
+      <h2>لمحة من داخل منام</h2>
+      <p>تفاصيل صُمّمت لتمنحكِ إحساساً بالهدوء والفخامة منذ أول نظرة.</p>
+    </div>
+    <div class="gal-grid">
+      <figure class="big rv" data-img="assets/img/manam_09.jpg"><img src="assets/img/manam_09.jpg" alt="صالة استقبال منام"></figure>
+      <figure class="rv d1" data-img="assets/img/manam_11.jpg"><img src="assets/img/manam_11.jpg" alt="ركن العناية في منام"></figure>
+      <figure class="tall rv d2" data-img="assets/img/manam_03.jpg"><img src="assets/img/manam_03.jpg" alt="غرفة علاج في منام"></figure>
+      <figure class="rv d1" data-img="assets/img/manam_10.jpg"><img src="assets/img/manam_10.jpg" alt="غرفة خاصة في منام"></figure>
+      <figure class="rv d2" data-img="assets/img/manam_13.jpg"><img src="assets/img/manam_13.jpg" alt="صالة باديكير ومانيكير"></figure>
+      <figure class="tall rv d3" data-img="assets/img/manam_06.jpg"><img src="assets/img/manam_06.jpg" alt="جلسة حجر ساخن"></figure>
+      <figure class="rv d2" data-img="assets/img/manam_04.jpg"><img src="assets/img/manam_04.jpg" alt="تفاصيل منام"></figure>
+      <figure class="rv d3" data-img="assets/img/manam_07.jpg"><img src="assets/img/manam_07.jpg" alt="أجواء منام"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- WHY -->
+<section class="why" id="why">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="eyebrow">لماذا منام</div>
+      <h2>ثلاثة أسباب تجعلكِ تعودين</h2>
+    </div>
+    <div class="why-grid">
+      <div class="why-card rv">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 3l7 4v5c0 4-3 7-7 9-4-2-7-5-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>خصوصية تامة</h3>
+        <p>منتجع نسائي بالكامل، بأجواء مغلقة وآمنة تشعرين فيها بالراحة الكاملة.</p>
+      </div>
+      <div class="why-card rv d1">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><path d="M12 2l2.4 6.9L22 9l-5.5 4.6L18 21l-6-3.8L6 21l1.5-7.4L2 9l7.6-.1z"/></svg></div>
+        <h3>فخامة في كل تفصيلة</h3>
+        <p>من الأجواء إلى المستحضرات، كل شيء منتقى ليمنحكِ تجربة راقية تستحقينها.</p>
+      </div>
+      <div class="why-card rv d2">
+        <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.5"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg></div>
+        <h3>خبرة موثوقة</h3>
+        <p>فريق نسائي مدرّب بخبرة، نال ثقة عميلاتنا بتقييم 4.6 على خرائط جوجل.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="shead rv">
+      <div class="eyebrow">آراء عميلاتنا</div>
+      <h2>كلمات تركتها لنا زائراتنا</h2>
+    </div>
+    <div class="test-grid">
+      <div class="test rv">
+        <div class="stars">★★★★★</div>
+        <p>"مكان هادئ ونظيف، والتعامل راقي من أول ما تدخلين. خرجت بإحساس راحة ما توقعته."</p>
+        <div class="by">زائرة عبر خرائط جوجل</div>
+      </div>
+      <div class="test rv d1">
+        <div class="stars">★★★★★</div>
+        <p>"الحمام المغربي تجربة تستاهل، والاهتمام بالتفاصيل واضح. أكيد بعيد."</p>
+        <div class="by">زائرة عبر خرائط جوجل</div>
+      </div>
+      <div class="test rv d2">
+        <div class="stars">★★★★☆</div>
+        <p>"أجواء فخمة وخصوصية مريحة. الجلسة كانت احترافية والنتيجة ممتازة."</p>
+        <div class="by">زائرة عبر خرائط جوجل</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section class="loc" id="location">
+  <div class="wrap loc-grid">
+    <div class="loc-info rv">
+      <h2>الموقع والدوام</h2>
+      <div class="loc-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M12 21s7-5.5 7-11a7 7 0 10-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span>
+        <div><b>كورنيش الخبر</b><span>منطقة الكورنيش، الخبر، المنطقة الشرقية</span></div>
+      </div>
+      <div class="loc-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+        <div><b>مواعيد العمل</b><span>يومياً من 10:00 صباحاً حتى 11:00 مساءً</span></div>
+      </div>
+      <div class="loc-row">
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke-width="1.6"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></span>
+        <div><b>للحجز والاستفسار</b><span dir="ltr" class="en">0538 588 831</span></div>
+      </div>
+      <a href="#book" class="btn" style="margin-top:24px">احجز موعدكِ الآن</a>
+    </div>
+    <div class="loc-map rv d1">
+      <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Khobar+Corniche&output=embed" title="موقع منام في الخبر"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="book" id="book">
+  <div class="wrap book-grid">
+    <div class="book-info rv">
+      <div class="eyebrow">احجزي موعدكِ</div>
+      <h2>دقيقة واحدة، ونلتقي بكِ في منام</h2>
+      <p>عبّئي بياناتكِ وسيصل طلبكِ مباشرة إلى واتساب منام، ونؤكد لكِ الموعد في أقرب وقت.</p>
+      <a href="https://wa.me/966538588831" target="_blank" rel="noopener" class="wa">
+        <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.413c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.98z"/></svg>
+        <span dir="ltr" class="en">+966 53 858 8831</span>
+      </a>
+    </div>
+    <form class="form rv d1" id="bookForm">
+      <div class="field">
+        <label for="name">الاسم</label>
+        <input type="text" id="name" placeholder="اكتبي اسمكِ" required>
+      </div>
+      <div class="field">
+        <label for="service">الخدمة</label>
+        <select id="service">
+          <option>مساج</option>
+          <option>حمام مغربي</option>
+          <option>عناية بشرة</option>
+          <option>باديكير ومانيكير</option>
+          <option>باكج عناية</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="date">التاريخ المفضّل</label>
+        <input type="date" id="date" class="en">
+      </div>
+      <div class="field">
+        <label for="notes">ملاحظة</label>
+        <textarea id="notes" placeholder="أي تفاصيل تحبين إضافتها"></textarea>
+      </div>
+      <button type="submit" class="btn">إرسال الطلب عبر واتساب</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="ar">منام<span class="la">Manam Spa</span></div>
+        <p>منتجع نسائي فاخر في كورنيش الخبر، يمنحكِ مساحة هادئة للراحة والعناية والتجدد.</p>
+      </div>
+      <div class="foot-col">
+        <h4>روابط</h4>
+        <a href="#about">عن المنتجع</a>
+        <a href="#services">الخدمات</a>
+        <a href="#gallery">المعرض</a>
+        <a href="#book">الحجز</a>
+      </div>
+      <div class="foot-col">
+        <h4>تواصلي معنا</h4>
+        <a href="https://wa.me/966538588831" target="_blank" rel="noopener" dir="ltr" class="en" style="text-align:start">+966 53 858 8831</a>
+        <p>كورنيش الخبر، المنطقة الشرقية</p>
+        <p>يومياً 10:00 ص حتى 11:00 م</p>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="year" class="en"></span> منام · جميع الحقوق محفوظة</span>
+      <span>تصميم الموقع: <a href="https://az212z.github.io/ali-design/#services" target="_blank" rel="noopener">وَقْع · علي</a></span>
+    </div>
+  </div>
+</footer>
+
+<a href="https://wa.me/966538588831" target="_blank" rel="noopener" class="fab" aria-label="تواصلي عبر واتساب">
+  <svg viewBox="0 0 24 24"><path d="M.057 24l1.687-6.163a11.867 11.867 0 01-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 018.413 3.488 11.82 11.82 0 013.48 8.413c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 01-5.688-1.448L.057 24zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884a9.86 9.86 0 001.51 5.26l-.999 3.648 3.738-.98zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/></svg>
+</a>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose" aria-label="إغلاق">&times;</button>
+  <button class="lb-nav lb-prev" id="lbPrev" aria-label="السابق">‹</button>
+  <img id="lbImg" src="" alt="صورة من معرض منام">
+  <button class="lb-nav lb-next" id="lbNext" aria-label="التالي">›</button>
+</div>
+
+<script>
+(function(){
+  // Preloader
+  window.addEventListener('load',function(){
+    var p=document.getElementById('pre');
+    p.style.opacity='0';
+    setTimeout(function(){p.style.display='none'},650);
+  });
+  // Year
+  document.getElementById('year').textContent=new Date().getFullYear();
+
+  // Header scroll state
+  var hdr=document.getElementById('hdr');
+  function onScroll(){
+    hdr.classList.toggle('solid',window.scrollY>40);
+    var h=document.documentElement;
+    var sc=(h.scrollTop)/(h.scrollHeight-h.clientHeight);
+    document.getElementById('prog').style.transform='scaleX('+sc+')';
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  // Mobile menu
+  var menu=document.getElementById('menu'),scrim=document.getElementById('scrim');
+  function openM(){menu.classList.add('open');scrim.classList.add('show')}
+  function closeM(){menu.classList.remove('open');scrim.classList.remove('show')}
+  document.getElementById('burger').addEventListener('click',openM);
+  document.getElementById('menuClose').addEventListener('click',closeM);
+  scrim.addEventListener('click',closeM);
+
+  // Reveal
+  var rev=document.querySelectorAll('.rv');
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    rev.forEach(function(el){io.observe(el)});
+  }else{rev.forEach(function(el){el.classList.add('in')})}
+  // Safety net
+  setTimeout(function(){rev.forEach(function(el){el.classList.add('in')})},2600);
+
+  // Anchor links: reveal target + instant offset scroll
+  var headerH=80;
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click',function(ev){
+      var id=a.getAttribute('href');
+      if(id==='#'||id.length<2)return;
+      var t=document.querySelector(id);
+      if(!t)return;
+      ev.preventDefault();
+      closeM();
+      t.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});
+      t.classList.add('in');
+      var html=document.documentElement;
+      var prev=html.style.scrollBehavior;
+      html.style.scrollBehavior='auto';
+      var y=t.getBoundingClientRect().top+window.scrollY-headerH;
+      window.scrollTo(0,y);
+      html.style.scrollBehavior=prev;
+      history.replaceState(null,'',id);
+    });
+  });
+
+  // Reveal #book on load (no faded section)
+  var bk=document.getElementById('book');
+  if(bk){bk.classList.add('in');bk.querySelectorAll('.rv').forEach(function(el){el.classList.add('in')});}
+
+  // Lightbox
+  var figs=Array.prototype.slice.call(document.querySelectorAll('.gal-grid figure'));
+  var imgs=figs.map(function(f){return f.getAttribute('data-img')});
+  var lb=document.getElementById('lb'),lbImg=document.getElementById('lbImg'),cur=0;
+  function show(i){cur=(i+imgs.length)%imgs.length;lbImg.src=imgs[cur];lb.classList.add('show')}
+  figs.forEach(function(f,i){f.addEventListener('click',function(){show(i)})});
+  document.getElementById('lbClose').addEventListener('click',function(){lb.classList.remove('show')});
+  document.getElementById('lbPrev').addEventListener('click',function(){show(cur-1)});
+  document.getElementById('lbNext').addEventListener('click',function(){show(cur+1)});
+  lb.addEventListener('click',function(e){if(e.target===lb)lb.classList.remove('show')});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('show'))return;
+    if(e.key==='Escape')lb.classList.remove('show');
+    if(e.key==='ArrowLeft')show(cur+1);
+    if(e.key==='ArrowRight')show(cur-1);
+  });
+
+  // Booking form -> WhatsApp
+  document.getElementById('bookForm').addEventListener('submit',function(e){
+    e.preventDefault();
+    var name=document.getElementById('name').value.trim();
+    if(!name){alert('فضلاً اكتبي اسمكِ أولاً');return;}
+    var service=document.getElementById('service').value;
+    var date=document.getElementById('date').value||'غير محدد';
+    var notes=document.getElementById('notes').value.trim()||'لا يوجد';
+    var msg="السلام عليكم، حابة أحجز موعد:\nالاسم: "+name+"\nالخدمة: "+service+"\nالتاريخ: "+date+"\nملاحظة: "+notes;
+    window.open("https://wa.me/966538588831?text="+encodeURIComponent(msg),"_blank");
+  });
+})();
+</script>
+</body>
+</html>
